@@ -1,20 +1,23 @@
 import os
 import shutil
 
-# Direct paths relative to project root
+# Paths relative to project root
 source_folder = "datasets/sample_files"
-cloud_folder = "cloud_storage"
+backup_folder = "cloud_storage"
 
-def backup_files():
-    if not os.path.exists(cloud_folder):
-        os.makedirs(cloud_folder)
+def backup_all():
+    if not os.path.exists(backup_folder):
+        os.makedirs(backup_folder)
 
-    for filename in os.listdir(source_folder):
-        src_path = os.path.join(source_folder, filename)
-        dest_path = os.path.join(cloud_folder, filename)
+    for item in os.listdir(source_folder):
+        s = os.path.join(source_folder, item)
+        d = os.path.join(backup_folder, item)
 
-        shutil.copy2(src_path, dest_path)
-        print(f"✅ Backed up: {filename} → {cloud_folder}")
+        if os.path.isdir(s):
+            shutil.copytree(s, d, dirs_exist_ok=True)  # copy folder recursively
+        else:
+            shutil.copy2(s, d)  # copy single file
+        print(f"✅ Backed up: {item}")
 
 if __name__ == "__main__":
-    backup_files()
+    backup_all()
